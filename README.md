@@ -61,10 +61,6 @@ yarn
 
 ---
 
-Got it 👍 — here’s a **more concise and polished version** of that same section, keeping all the key info but in fewer lines:
-
----
-
 ## 4. Environment Variables (Optional)
 
 The app fetches data through the service file:
@@ -152,7 +148,6 @@ Preview the production build locally:
 npm run preview
 ```
 
-Preview typically serves `dist/` on a port such as `4173`. Use that to verify the production build before deploying.
 
 ---
 
@@ -169,8 +164,6 @@ The project should already include Tailwind and PostCSS config files:
   @tailwind components;
   @tailwind utilities;
   ```
-
-No extra build step is required beyond `npm run dev` or `npm run build` — Vite handles it.
 
 ---
 
@@ -194,8 +187,6 @@ Format code (Prettier):
 npm run format
 ```
 
-Add Husky/pre-commit hooks if you want lint/format to run automatically before commits.
-
 ---
 
 ## 10. Tests (optional)
@@ -205,8 +196,6 @@ If tests are included (e.g. Vitest / Jest), run:
 ```bash
 npm run test
 ```
-
-If you don’t have tests yet, consider adding unit tests for components and integration tests for API calls.
 
 ---
 
