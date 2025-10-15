@@ -4,16 +4,19 @@ import { motion } from 'framer-motion';
 import { BookOpen } from 'lucide-react';
 import type { Post } from '../types';
 import { fetchPosts } from '../services/api';
+import { PostCard } from '../components/PostCard';
 import { SearchBar } from '../components/SearchBar';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { ErrorMessage } from '../components/ErrorMessage';
-import { PostCard } from '../components/PostCard';
+import { Pagination } from '../components/Pagination';
 
+const POSTS_PER_PAGE = 6;
 
 export const HomePage = () => {
   const [posts, setPosts] = useState<Post[]>([]);
   const [filteredPosts, setFilteredPosts] = useState<Post[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
@@ -41,10 +44,21 @@ export const HomePage = () => {
       post.title.toLowerCase().includes(searchTerm.toLowerCase())
     );
     setFilteredPosts(filtered);
+    setCurrentPage(1);
   }, [searchTerm, posts]);
+
+  const totalPages = Math.ceil(filteredPosts.length / POSTS_PER_PAGE);
+  const startIndex = (currentPage - 1) * POSTS_PER_PAGE;
+  const endIndex = startIndex + POSTS_PER_PAGE;
+  const currentPosts = filteredPosts.slice(startIndex, endIndex);
 
   const handlePostClick = (postId: number) => {
     navigate(`/post/${postId}`);
+  };
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -63,8 +77,8 @@ export const HomePage = () => {
             >
               <BookOpen size={48} className="text-cyan-600" />
             </motion.div>
-            <h1 className=" text-5xl md:text-6xl  font-bold bg-gradient-to-r from-cyan-600 via-blue-600 to-teal-600 bg-clip-text text-transparent">
-              Emmy Blog Stories
+            <h1 className="text-3xl md:text-6xl font-bold bg-gradient-to-r from-cyan-600 via-blue-600 to-teal-600 bg-clip-text text-transparent">
+              Blog Stories
             </h1>
           </div>
           <p className="text-gray-600 text-lg">Discover amazing stories and insights</p>
@@ -87,16 +101,23 @@ export const HomePage = () => {
         )}
 
         {!loading && !error && filteredPosts.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredPosts.map((post, index) => (
-              <PostCard
-                key={post.id}
-                post={post}
-                onClick={() => handlePostClick(post.id)}
-                index={index}
-              />
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {currentPosts.map((post, index) => (
+                <PostCard
+                  key={post.id}
+                  post={post}
+                  onClick={() => handlePostClick(post.id)}
+                  index={index}
+                />
+              ))}
+            </div>
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={handlePageChange}
+            />
+          </>
         )}
       </div>
     </div>
